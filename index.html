@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bouchra Ouzanzoul - Portfolio Cyber</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ════════════════════════ VARS & RESET ════════════════════════ */
+    :root {
+      --bg: #050810; /* Fond ultra-sombre */
+      --surface: rgba(17, 24, 39, 0.65);
+      --surface-hover: rgba(26, 34, 53, 0.85);
+      --surface2: rgba(26, 34, 53, 0.5);
+      --text: #E8EDF5;
+      --muted: #8A9BB8;
+      --cyan: #00D4FF; /* Cyan cyber-lumineux */
+      --violet: #8B5CF6;
+      --green: #A3E635; /* Vert vif pour dispo */
+      --pink: #EC4899; /* Rose cyber */
+      
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --ease-cb: cubic-bezier(0.19, 1, 0.22, 1); /* Courbe d'animation fluide */
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-mono);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── EFFETS DE FOND GLOBAUX ── */
+    /* Grille cyber-subtile */
+    body::before {
+      content: '';
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background-image: 
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 50px 50px;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    /* Lumière de fond globale pour éviter le fond trop statique */
+    #background-light {
+      position: fixed; top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      background: radial-gradient(1000px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(0,212,255,0.02) 0%, transparent 60%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Masquer le curseur par défaut sur les écrans d'ordinateur */
+    @media (pointer: fine) {
+      body, a, button, .skill-card, .project-card, .edu-card {
+        cursor: none;
+      }
+    }
+
+    /* ═══════════════════════ UNIVERSEL ═════════════════════════ */
+    .container { width: 90%; max-width: 1200px; margin: 0 auto; }
+    a { text-decoration: none; color: inherit; transition: color 0.3s; }
+    a:hover { color: var(--cyan); }
+    ul { list-style: none; }
+    
+    /* Boutons fluides et brillants */
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.75rem 1.75rem; border-radius: 6px; font-family: var(--font-mono);
+      font-size: 13px; font-weight: 500; transition: all 0.3s var(--ease-cb);
+      position: relative; overflow: hidden; z-index: 1;
+    }
+
+    /* Effet de brillance/shimmer en overlay sur les boutons */
+    .btn::after {
+      content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+      background: linear-gradient(to bottom right, rgba(255,255,255,0.15) 0%, transparent 60%);
+      transform: rotate(-30deg); transition: transform 0.6s var(--ease-cb);
+      z-index: -1;
+    }
+    .btn:hover::after { transform: rotate(-30deg) translate(20%, 20%); }
+
+    .btn-primary { 
+      background: linear-gradient(135deg, var(--cyan) 0%, #00aaff 100%);
+      color: #000;
+    }
+    .btn-primary:hover { 
+      box-shadow: 0 0 25px rgba(0, 212, 255, 0.4);
+      transform: translateY(-2px);
+    }
+    
+    .btn-secondary { 
+      background: var(--surface2); 
+      color: var(--text); 
+      border: 1px solid rgba(255,255,255,0.05); 
+    }
+    .btn-secondary:hover { 
+      background: rgba(26, 34, 53, 0.8);
+      border-color: rgba(255,255,255,0.15);
+      transform: translateY(-2px);
+    }
+
+    /* ── TYPOGRAPHIE HIÉRARCHIQUE ── */
+    .section-label {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--cyan);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 0.25rem;
+      display: flex; align-items: center; gap: 0.5rem;
+      text-transform: none; /* Annule l'uppercase si hérité */
+    }
+
+    h2 {
+      font-family: var(--font-mono);
+      font-size: 13px; font-weight: 500; color: var(--muted);
+      letter-spacing: 0.15em; text-transform: uppercase;
+      margin-bottom: 3rem;
+    }
+    h2 + .section-intro { margin-top: -1.5rem; }
+
+    /* ── COMPOSANTS RÉACTIFS (BRILLANTS) ── */
+    .avail-badge {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      padding: 0.5rem 1rem; background: rgba(163, 230, 53, 0.05);
+      border: 1px solid rgba(163, 230, 53, 0.2); border-radius: 50px;
+      font-family: var(--font-mono); font-size: 12px; color: var(--green);
+      font-weight: 500; margin-bottom: 1.5rem;
+    }
+    .avail-dot {
+      width: 8px; height: 8px; background: var(--green);
+      border-radius: 50%; box-shadow: 0 0 10px var(--green);
+      animation: pulse-green 2s infinite;
+    }
+    @keyframes pulse-green {
+      0% { box-shadow: 0 0 0 0 rgba(163, 230, 53, 0.6); }
+      70% { box-shadow: 0 0 0 6px rgba(163, 230, 53, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(163, 230, 53, 0); }
+    }
+
+    .tag {
+      font-size: 11px; padding: 0.25rem 0.6rem;
+      background: var(--surface2); color: var(--text);
+      border-radius: 4px; border: 1px solid rgba(255,255,255,0.05);
+      transition: all 0.3s;
+    }
+    .tag:hover { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.1); }
+
+    /* ── STRUCTURE DES CARTES (FLUIDE & BRILLANTE) ── */
+    /* Container Perspective pour l'effet de tilt 3D */
+    .card-container {
+      perspective: 1000px;
+      position: relative;
+      height: 100%;
+    }
+    
+    /* La carte réelle qui subit le tilt et l'éclairage */
+    .skill-card, .project-card, .edu-card {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.03);
+      border-radius: 12px;
+      backdrop-filter: blur(8px);
+      padding: 2.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+      height: 100%; box-sizing: border-box;
+      
+      /* Animation de base fluide pour le retour du tilt */
+      transition: border-color 0.3s var(--ease-cb), background-color 0.3s var(--ease-cb), transform 0.15s ease-out;
+      transform-style: preserve-3d; /* Nécessaire pour le tilt */
+    }
+    
+    /* L'effet de lumière "Spotlight" brillant qui suit la souris sur la carte */
+    .skill-card::after, .project-card::after, .edu-card::after {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      border-radius: inherit; z-index: -1;
+      background: radial-gradient(
+        350px circle at var(--card-mouse-x, -500px) var(--card-mouse-y, -500px),
+        rgba(0, 212, 255, 0.08),
+        transparent 50%
+      );
+      opacity: 0; transition: opacity 0.3s; pointer-events: none;
+    }
+
+    .skill-card:hover, .project-card:hover, .edu-card:hover {
+      border-color: rgba(0, 212, 255, 0.12);
+      box-shadow: 0 15px 40px -10px rgba(0,0,0,0.5);
+    }
+    .skill-card:hover::after, .project-card:hover::after, .edu-card:hover::after {
+      opacity: 1;
+    }
+
+    /* ── ANIMATIONS DE RÉVÉLATION AU SCROLL ── */
+    /* Révélation de section standard */
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 1s var(--ease-cb), transform 1s var(--ease-cb);
+    }
+    .reveal.active {
+      opacity: 1; transform: translateY(0);
+    }
+
+    /* Grille de cartes qui apparaissent en cascade */
+    .grid-reveal {
+      opacity: 0;
+    }
+    
+    .grid-reveal.active {
+      opacity: 1;
+    }
+    
+    .grid-reveal.active .card-container {
+      opacity: 0; transform: translateY(20px);
+      animation: reveal-cascade 0.8s var(--ease-cb) forwards;
+    }
+    
+    @keyframes reveal-cascade {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Retards pour l'effet cascade */
+    .grid-reveal.active .card-container:nth-child(1) { animation-delay: 0s; }
+    .grid-reveal.active .card-container:nth-child(2) { animation-delay: 0.08s; }
+    .grid-reveal.active .card-container:nth-child(3) { animation-delay: 0.16s; }
+    .grid-reveal.active .card-container:nth-child(4) { animation-delay: 0.24s; }
+    .grid-reveal.active .card-container:nth-child(5) { animation-delay: 0.32s; }
+    .grid-reveal.active .card-container:nth-child(6) { animation-delay: 0.4s; }
+
+    /* ════════════════════════ CYBER CURSOR ═════════════════════════ */
+    .cursor-dot {
+      position: fixed; top: 0; left: 0; width: 6px; height: 6px;
+      background: var(--cyan); border-radius: 50%; pointer-events: none;
+      z-index: 9999; transform: translate(-50%, -50%);
+      box-shadow: 0 0 12px var(--cyan);
+    }
+
+    .cursor-outline {
+      position: fixed; top: 0; left: 0; width: 30px; height: 30px;
+      border: 1px solid var(--violet); border-radius: 50%; pointer-events: none;
+      z-index: 9998; transform: translate(-50%, -50%);
+      
+      /* Transition fluide pour le changement de taille/couleur */
+      transition: width 0.3s var(--ease-cb), height 0.3s var(--ease-cb), background-color 0.3s var(--ease-cb), border-color 0.3s var(--ease-cb), box-shadow 0.3s var(--ease-cb);
+    }
+
+    /* Animation au survol d'un élément interactif */
+    .cursor-outline.hover-active {
+      width: 60px; height: 60px;
+      background-color: rgba(0, 212, 255, 0.05);
+      border-color: var(--cyan);
+      box-shadow: 0 0 25px rgba(0, 212, 255, 0.3);
+    }
+
+    /* Désactiver le curseur personnalisé sur mobile/tablette */
+    @media (max-width: 850px) {
+      .cursor-dot, .cursor-outline { display: none !important; }
+      body, a, button, .skill-card, .project-card, .edu-card { cursor: auto; }
+    }
+
+    /* ══════════════════════ NAVBAR ═════════════════════════ */
+    #main-nav {
+      position: fixed; top: 0; left: 0; width: 100%; height: 70px;
+      background: rgba(5, 8, 16, 0.75); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.03); z-index: 1000;
+      transition: transform 0.4s var(--ease-cb);
+    }
+    
+    #main-nav.nav-hidden { transform: translateY(-100%); }
+
+    #main-nav .container { height: 100%; display: flex; align-items: center; justify-content: space-between; }
+    
+    .nav-logo {
+      font-family: var(--font-display); font-weight: 700; font-size: 1.1rem;
+      letter-spacing: -0.01em; color: #fff; position: relative;
+    }
+    /* Effet Glitch Cyber sur le Logo au survol */
+    .nav-logo:hover {
+      animation: cyber-glitch 0.3s cubic-bezier(.25, .46, .45, .94) both infinite;
+    }
+    @keyframes cyber-glitch {
+      0% { transform: translate(0); text-shadow: 0 0 10px rgba(0,212,255,0.3); }
+      20% { transform: translate(-2px, 1px); text-shadow: 2px 0 var(--cyan), -2px 0 var(--pink); }
+      40% { transform: translate(-1px, -1px); text-shadow: -2px 0 var(--cyan), 2px 0 var(--pink); }
+      60% { transform: translate(2px, 1px); text-shadow: 2px 0 var(--cyan), -2px 0 var(--pink); }
+      80% { transform: translate(1px, -1px); text-shadow: -2px 0 var(--cyan), 2px 0 var(--pink); }
+      100% { transform: translate(0); text-shadow: 0 0 10px rgba(0,212,255,0.3); }
+    }
+
+    .nav-links { display: flex; gap: 2rem; font-family: var(--font-mono); font-size: 13px; font-weight: 400; color: #fff; }
+    .nav-links a { position: relative; padding: 5px 0; }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 1px;
+      background: var(--cyan); transition: width 0.3s var(--ease-cb);
+    }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* ══════════════════════ HERO (MOUVEMENTS FLUIDES) ═════════════════════════ */
+    #hero {
+      height: 100vh; display: flex; align-items: center; justify-content: center;
+      text-align: center; position: relative;
+    }
+    #hero .section-label { color: var(--text); justify-content: center; margin-bottom: 0.5rem; }
+    #hero h1 {
+      font-family: var(--font-display); font-size: clamp(3.5rem, 8vw, 6.5rem);
+      font-weight: 700; letter-spacing: -0.04em; color: #fff; line-height: 1;
+      margin-bottom: 2rem; position: relative;
+      /* Animation de révélation douce au chargement */
+      opacity: 0; transform: translateY(15px);
+      animation: reveal-text 1s var(--ease-cb) forwards;
+    }
+    
+    /* Effet "Glow" subtil et brillant sur le titre principal */
+    #hero h1::after {
+      content: 'Bouchra Ouzanzoul.'; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      color: rgba(255,255,255,0.1); filter: blur(15px); pointer-events: none;
+    }
+
+    @keyframes reveal-text {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-subtitle {
+      font-size: clamp(15px, 2vw, 18px); color: var(--muted);
+      max-width: 700px; margin: 0 auto 3rem;
+      opacity: 0; transform: translateY(15px);
+      animation: reveal-text 1s var(--ease-cb) 0.2s forwards;
+    }
+    .hero-ctas { 
+      display: flex; gap: 1rem; justify-content: center;
+      opacity: 0; transform: translateY(15px);
+      animation: reveal-text 1s var(--ease-cb) 0.4s forwards;
+    }
+
+    /* ═════════════════════ ABOUT ════════════════════════ */
+    #about { padding: 100px 0; }
+    .about-text { font-size: 16px; color: var(--muted); max-width: 800px; margin: 0 auto; text-align: center; }
+
+    /* ════════════════════ SKILLS (FLOTTANT) ═════════════════════ */
+    #skills { padding: 80px 0 100px; }
+    .skills-grid { 
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+      gap: 1.5rem; 
+    }
+    
+    .skill-icon-header {
+      display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;
+    }
+    .skill-icon {
+      width: 48px; height: 48px; display: grid; place-items: center;
+      background: var(--surface2); border-radius: 8px; border: 1px solid rgba(255,255,255,0.03);
+      color: var(--cyan); transition: transform 0.3s var(--ease-cb), box-shadow 0.3s;
+    }
+    
+    /* Les icônes flottent doucement au survol de la carte */
+    .skill-card:hover .skill-icon {
+      transform: scale(1.05) translateY(-5px);
+      box-shadow: 0 10px 15px rgba(0,0,0,0.3);
+    }
+    
+    .skill-card h3 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: #fff; }
+    .skill-card p { font-size: 14px; color: var(--muted); margin-bottom: 1rem; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+    /* ═════════════════════ PROJECTS ════════════════════════ */
+    #projects { padding: 100px 0; }
+    .projects-grid { 
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); 
+      gap: 2rem; 
+    }
+    .project-card h3 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: #fff; margin-bottom: 1rem; }
+    .project-desc { color: var(--muted); font-size: 14px; margin-bottom: 1.5rem; min-height: 4rem; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+    .project-link {
+      font-size: 12px; color: var(--text); border-bottom: 1px solid rgba(255,255,255,0.2); 
+      padding-bottom: 2px; transition: border-color 0.3s;
+    }
+    .project-link:hover { border-color: var(--cyan); }
+
+    /* ═════════════════════ EXPERIENCE ════════════════════════ */
+    #experience { padding: 100px 0; }
+    .edu-list { display: flex; flex-direction: column; gap: 1.5rem; }
+    .edu-card { display: flex; gap: 1.5rem; padding: 2rem; }
+    
+    .edu-logo {
+      width: 64px; height: 64px; border-radius: 8px; flex-shrink: 0;
+      background: #fdfdfd; display: grid; place-items: center; padding: 5px;
+      box-sizing: border-box; overflow: hidden;
+    }
+    .edu-logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .edu-icon-placeholder {
+      width: 64px; height: 64px; border-radius: 8px; flex-shrink: 0;
+      background: var(--surface2); border: 1px solid rgba(255,255,255,0.03);
+      display: grid; place-items: center; color: var(--muted);
+    }
+    
+    .edu-info h3 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: #fff; margin-bottom: 0.25rem; }
+    .edu-school { color: var(--text); font-size: 14px; font-weight: 500; margin-bottom: 0.25rem; }
+    .edu-date { color: var(--muted); font-size: 12px; margin-bottom: 1rem; }
+    .edu-desc { color: var(--muted); font-size: 14px; }
+
+    /* ═════════════════════ CONTACT (CENTRE) ═════════════════════════ */
+    #contact { text-align: center; padding: 100px 0 150px; position: relative; }
+    
+    /* Halo cyber derrière la section Contact */
+    #contact::before {
+      content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 100%; max-width: 600px; height: 400px;
+      background: radial-gradient(circle, rgba(0, 212, 255, 0.05) 0%, rgba(139, 92, 246, 0.05) 50%, transparent 80%);
+      z-index: -1; pointer-events: none;
+    }
+    
+    #contact .section-intro { max-width: 600px; margin: 0 auto 3rem; }
+    .contact-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    
+    /* Boutons de contact brillants */
+    .contact-link {
+      font-family: var(--font-mono); font-size: 13px; color: var(--text);
+      text-decoration: none; padding: 1rem 2rem;
+      background: rgba(13, 17, 23, 0.6); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.05); border-radius: 8px;
+      display: flex; align-items: center; gap: 0.75rem;
+      transition: all 0.4s var(--ease-cb);
+    }
+    
+    .contact-link:hover { 
+      border-color: rgba(255,255,255,0.15); 
+      background: rgba(255,255,255,0.03);
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 10px 20px -5px rgba(0,0,0,0.3);
+    }
+    .contact-link svg { width: 16px; height: 16px; }
+
+    /* ═════════════════════ FOOTER ═════════════════════════ */
+    footer {
+      padding: 40px 0; text-align: center; color: var(--muted);
+      font-size: 12px; border-top: 1px solid rgba(255,255,255,0.03);
+    }
+
+    /* ── RÉSEAU DE PARTICULES (CANVAS) ── */
+  #cyber-network {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -3; /* Reste derrière tous vos autres éléments */
+    pointer-events: none; /* Ne bloque pas les clics */
+  }
+
+  /* ── BULLE DE LUMIÈRE (HALO) ── */
+  .light-bubble {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 600px;
+    height: 600px;
+    /* Dégradé lumineux : Cyan au centre, Violet autour, puis transparent */
+    background: radial-gradient(circle, rgba(0, 212, 255, 0.12) 0%, rgba(139, 92, 246, 0.05) 40%, transparent 70%);
+    border-radius: 50%;
+    filter: blur(50px); /* Flou intense pour un effet "lumière" ultra-doux */
+    pointer-events: none; /* Permet de cliquer à travers la bulle */
+    z-index: -2; /* Reste derrière le contenu mais au-dessus du fond noir */
+    transform: translate(-50%, -50%); /* Centre la bulle sur ses coordonnées */
+  }
+  </style>
+</head>
+<body>
+  <canvas id="cyber-network"></canvas>
+  
+  <div class="cyber-orbs">
+    <div class="orb orb-cyan"></div>
+    <div class="orb orb-violet"></div>
+    <div class="orb orb-pink"></div>
+  </div>
+
+  <nav id="main-nav">
+    <div class="container">
+      <a href="#" class="nav-logo">OUZANZOUL BOUCHRA</a>
+      <ul class="nav-links">
+        <li><a href="#about">À propos</a></li>
+        <li><a href="#skills">Compétences</a></li>
+        <li><a href="#projects">Projets</a></li>
+        <li><a href="#experience">Parcours</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section id="hero">
+    <div class="container">
+      <div class="section-label">// Bienvenue.</div>
+      <h1>Bouchra Ouzanzoul.</h1>
+      <p class="hero-subtitle">
+        Étudiante ingénieure en Cybersécurité & Télécoms @ ENSA Marrakech | CTF Player | Chef de cellule Web | Sécurité Offensive & Défensive      </p>
+      <div class="hero-ctas">
+        <a href="mailto:ouzanzoulbouchra0@gmail.com" class="btn btn-primary">Me contacter</a>
+        <a href="#projects" class="btn btn-secondary">Voir mes projets</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="reveal">
+    <div class="container">
+      <div class="section-label">// À propos</div>
+      <h2>Mon Profil</h2>
+      <div class="about-text">
+        <p>Je me spécialise dans la sécurisation des systèmes d’information et des infrastructures de télécommunication. Mon parcours combine une solide base théorique et une pratique intense orientée vers les défis de demain.</p>
+        <p>Joueuse active de Capture The Flag (CTF), j'aime analyser les vulnérabilités et relever des défis techniques en cryptographie, web security et investigation numérique. En parallèle, en tant que Chef de cellule Web au sein du Club MUN ENSA Marrakech, je pilote le développement et la maintenance de plateformes web tout en garantissant leur sécurité.</p>
+        <p>Je suis à la recherche d'un stage technique (ou PFA) de 2 mois à partir du 1er juillet 2026 pour mettre mon énergie et mes compétences au service d'une entreprise innovante.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+        <div class="section-label reveal">// Compétences</div>
+        <h2 class="reveal">Domaines d'Expertise Technique</h2>
+        
+        <div class="skills-grid grid-reveal">
+        
+        <div class="card-container">
+            <div class="skill-card">
+            <div class="skill-icon-header">
+                <div class="skill-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </div>
+                <h3>Sécurité Offensive</h3>
+            </div>
+            <p>Web & Network Pentesting, analyse de vulnérabilités, participation active aux compétitions CTF.</p>
+            <div class="skill-tags">
+                <span class="tag">Kali Linux</span> <span class="tag">Metasploit</span> <span class="tag">Burp Suite</span> <span class="tag">OWASP Top 10</span> <span class="tag">Nmap</span> <span class="tag">Wireshark</span> <span class="tag">CTF</span>
+            </div>
+            </div>
+        </div>
+
+        <div class="card-container">
+            <div class="skill-card">
+            <div class="skill-icon-header">
+                <div class="skill-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <h3>Sécurité Défensive</h3>
+            </div>
+            <p>Supervision SOC, durcissement de systèmes (Hardening), gestion des événements (SIEM) et orchestration des réponses (SOAR).</p>
+            <div class="skill-tags">
+                <span class="tag">SOC</span> <span class="tag">ELK Stack</span> <span class="tag">Suricata IDS</span> <span class="tag">Wazuh</span> <span class="tag">Zero Trust</span> <span class="tag">SIEM</span>
+            </div>
+            </div>
+        </div>
+
+        <div class="card-container">
+            <div class="skill-card">
+            <div class="skill-icon-header">
+                <div class="skill-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+                </div>
+                <h3>Infrastructure & Télécoms</h3>
+            </div>
+            <p>Architecture réseau (LAN/WAN/DMZ), Firewalling, protocoles TCP/IP et services DNS/Mail.</p>
+            <div class="skill-tags">
+                <span class="tag">FortiGate</span> <span class="tag">pfSense</span> <span class="tag">VMware</span> <span class="tag">Docker</span> <span class="tag">VPN (IPsec/SSL)</span>
+            </div>
+            </div>
+        </div>
+
+        <div class="card-container">
+            <div class="skill-card">
+            <div class="skill-icon-header">
+                <div class="skill-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/><path d="M12 2v20"/></svg>
+                </div>
+                <h3>Développement & Scripting</h3>
+            </div>
+            <p>Développement web frontend/backend, scripting pour l'automatisation de tâches et création d'outils de sécurité personnalisés.</p>
+            <div class="skill-tags">
+                <span class="tag">Python</span> <span class="tag">Bash</span> <span class="tag">PHP</span> <span class="tag">JavaScript</span> <span class="tag">SQL</span> <span class="tag">C</span>
+            </div>
+            </div>
+        </div>
+
+        </div>
+    </div>
+    </section>
+
+  <section id="projects">
+    <div class="container">
+      <div class="section-label reveal">// Projets</div>
+      <h2 class="reveal">Réalisations Techniques Principales</h2>
+      
+      <div class="projects-grid grid-reveal">
+        <div class="card-container">
+          <div class="project-card">
+            <h3>CHRONOS — SOC Autonome</h3>
+            <p class="project-desc">Conception d'une plateforme SOC autonome. Détection en temps réel via Suricata IDS et stack ELK dockerisée. Réponse aux incidents automatisée via Tines (SOAR) réduisant le MTTR à moins de 30s. Création d'une API de remédiation en Python/Flask.</p>
+            <div class="project-tags">
+              <span class="tag">Suricata</span> <span class="tag">ELK</span> <span class="tag">Tines</span> <span class="tag">Python</span> <span class="tag">pfSense</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-container">
+          <div class="project-card">
+            <h3>SecureSnap — PKI & Crypto</h3>
+            <p class="project-desc">Plateforme web de services cryptographiques. Déploiement d'une infrastructure à clé publique (PKI) avec OpenSSL (génération RSA, CSR, certificats X.509). Implémentation de signature numérique et d'outils de stéganographie.</p>
+            <div class="project-tags">
+              <span class="tag">PHP</span> <span class="tag">MySQL</span> <span class="tag">OpenSSL</span> <span class="tag">JavaScript</span> <span class="tag">GD Library</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-container">
+          <div class="project-card">
+            <h3>ScanShield — Détection Phishing (IA)</h3>
+            <p class="project-desc">Plateforme hybride web. <strong>Offensif :</strong> Portail captif de simulation pour la récolte d'empreintes numériques. <strong>Défensif :</strong> Moteur d'analyse d'URLs basé sur un modèle Machine Learning LightGBM développé via PyCaret.</p>
+            <div class="project-tags">
+              <span class="tag">Python</span> <span class="tag">PyCaret</span> <span class="tag">SQLite</span> <span class="tag">JavaScript</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-container">
+          <div class="project-card">
+            <h3>Infrastructure Mail & Sécurité DMZ</h3>
+            <p class="project-desc">Segmentation réseau complète (LAN, DMZ, WAN) pour l'hébergement d'un serveur Zimbra. Sécurisation via pare-feu FortiGate, DNS BIND9, et protocoles d'authentification SPF/DKIM/DMARC. Monitoring via Wazuh SIEM et Fail2Ban.</p>
+            <div class="project-tags">
+              <span class="tag">FortiGate</span> <span class="tag">Zimbra</span> <span class="tag">Wazuh SIEM</span> <span class="tag">BIND9</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="container">
+      <div class="section-label reveal">// Parcours</div>
+      <h2 class="reveal">Expériences, Formations & Certifications</h2>
+      
+      <div class="edu-list grid-reveal">
+        
+        <div class="card-container">
+          <div class="edu-card">
+            <div class="edu-header">
+              <div class="edu-type">Expérience Pro</div>
+              <div class="edu-date">Juillet – Août 2025</div>
+            </div>
+            <div class="edu-info">
+              <h3>Stagiaire d'Observation — Systèmes & Sécurité</h3>
+              <div class="edu-school">ORSYS, Rabat</div>
+              <p class="edu-desc">Développement d'une application web. Tests d'intrusion (approche boîte noire) ciblant les vulnérabilités OWASP Top 10 (SQLi, XSS). Rédaction de recommandations de sécurité et découverte de l'architecture logicielle.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-container">
+          <div class="edu-card">
+            <div class="edu-header">
+              <div class="edu-type">Expérience Associative</div>
+              <div class="edu-date">Mai 2025 – Juin 2026</div>
+            </div>
+            <div class="edu-info">
+              <h3>Chef de cellule Site Web</h3>
+              <div class="edu-school">Club MUN, ENSA Marrakech</div>
+              <p class="edu-desc">Responsable de la stratégie numérique. Conception, développement et maintenance de la plateforme web officielle. Gestion de la sécurité des données des participants et leadership technique pour la coordination des projets digitaux.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-container">
+          <div class="edu-card">
+            <div class="edu-header">
+              <div class="edu-type" style="color:var(--cyan); background:rgba(0,212,255,0.1);">Formation</div>
+              <div class="edu-date">2023 – 2026</div>
+            </div>
+            <div class="edu-info">
+              <h3>Diplôme d'Ingénieur, Cybersécurité & Télécoms</h3>
+              <div class="edu-school">ENSA Marrakech</div>
+              <p class="edu-desc">Spécialisation avancée en sécurité offensive, analyse de vulnérabilités, architecture réseau, cryptographie et développement sécurisé.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-container">
+          <div class="edu-card">
+            <div class="edu-header">
+              <div class="edu-type" style="color:var(--cyan); background:rgba(0,212,255,0.1);">Formation</div>
+              <div class="edu-date">2021 – 2023</div>
+            </div>
+            <div class="edu-info">
+              <h3>Classes Préparatoires (CPGE) – MP</h3>
+              <div class="edu-school">Lycée Ibn Ghazi, Rabat</div>
+              <p class="edu-desc">Formation scientifique intensive et rigoureuse en Mathématiques, Physique et Algorithmique préparant aux grandes écoles d'ingénieurs.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-container" style="grid-column: 1 / -1;">
+          <div class="edu-card" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+            <div>
+              <div class="edu-type" style="display:inline-block; color:var(--green); background:rgba(163,230,53,0.1); margin-bottom:1rem;">Compétitions CTF</div>
+              <ul style="color:var(--muted); font-size:14px; list-style-type:square; padding-left:1.5rem; line-height: 1.8;">
+                <li><strong>Organisatrice :</strong> ST4F1T CTF 2026 (Club GCDSTE Secure Tech)</li>
+                <li><strong>Participante :</strong> GCDxN7 CTF 2025 (Cicada 3301, UCA Marrakech)</li>
+                <li><strong>Participante :</strong> AISEC CTF & ESECxGCD</li>
+              </ul>
+            </div>
+            <div>
+              <div class="edu-type" style="display:inline-block; color:var(--green); background:rgba(163,230,53,0.1); margin-bottom:1rem;">Certifications MLIAEdu</div>
+              <ul style="color:var(--muted); font-size:14px; list-style-type:square; padding-left:1.5rem; line-height: 1.8;">
+                <li><strong>Sécurité des applications mobiles</strong> (Score : 93%, Labs : 100%) - Juin 2026</li>
+                <li><strong>Programmation Mobile : Android avec Java</strong> (Score : 93%, Labs : 100%) - Juin 2026</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="reveal">
+    <div class="container">
+      <div class="section-label" style="justify-content: center;">// Contact</div>
+      <h2>Disponible dès juillet 2026</h2>
+      <div style="display:flex;justify-content:center;margin-bottom:1.5rem">
+        <div class="avail-badge">
+          <div class="avail-dot"></div>
+          Ouverte aux opportunités
+        </div>
+      </div>
+      <p class="section-intro">
+        Je recherche un stage technique de 2 mois en cybersécurité (pentest, SOC, défense d'infrastructure). N'hésitez pas à me contacter.
+      </p>
+      
+      <div class="contact-links">
+        
+        <a href="mailto:ouzanzoulbouchra0@gmail.com" class="contact-link">
+          <svg style="color: var(--cyan)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          ouzanzoulbouchra0@gmail.com
+        </a>
+
+        <a href="tel:+212631954693" class="contact-link">
+          <svg style="color: var(--pink)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          +212 6•• ••• 693
+        </a>
+
+        <a href="https://linkedin.com/in/bouchra-ouzanzoul" target="_blank" class="contact-link">
+          <span style="color: var(--violet); font-weight: bold; font-family: sans-serif;">in</span> 
+          LinkedIn
+        </a>
+
+        <a href="https://github.com/me0102" target="_blank" class="contact-link">
+          <svg style="color: var(--violet)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+          </svg>
+          GitHub
+        </a>
+        
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Bouchra Ouzanzoul. Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <script>
+    // ════════════════════════ CONFIGURATION ═════════════════════════
+    // Courbe d'interpolation pour le lissage (Lerp coefficient)
+    // Plus la valeur est petite, plus le retard du curseur outline est grand
+    const lerpCoeff = 0.15; 
+    
+    // Intensité maximale du 3D tilt sur les cartes
+    const maxTiltAngle = 10; 
+
+    // ═══════════════════════ INITIALISATION ═════════════════════════
+    const body = document.body;
+
+    // ── GESTION DE LA NAVBAR (SCROLL & HIDE) ──
+    const nav = document.getElementById('main-nav');
+    let lastScroll = 0;
+
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.pageYOffset;
+      if (currentScroll <= 70) {
+        nav.classList.remove('nav-hidden');
+        return;
+      }
+      if (currentScroll > lastScroll && !nav.classList.contains('nav-hidden')) {
+        // Scroll Down
+        nav.classList.add('nav-hidden');
+      } else if (currentScroll < lastScroll && nav.classList.contains('nav-hidden')) {
+        // Scroll Up
+        nav.classList.remove('nav-hidden');
+      }
+      lastScroll = currentScroll;
+    });
+
+    // ── CYBER CURSOR (POINT + ANNEAU FLUIDE) ──
+    // Uniquement si l'utilisateur n'est pas sur un écran tactile
+    if (matchMedia('(pointer: fine)').matches) {
+      const cursorDot = document.createElement('div');
+      cursorDot.classList.add('cursor-dot');
+      body.appendChild(cursorDot);
+
+      const cursorOutline = document.createElement('div');
+      cursorOutline.classList.add('cursor-outline');
+      body.appendChild(cursorOutline);
+
+      // Variables de position
+      let mouseX = 0, mouseY = 0;       // Position instantanée de la souris
+      let outlineX = 0, outlineY = 0;   // Position lissée (smooth) de l'anneau
+
+      // Suivi de la souris
+      window.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        
+        // Le point central suit instantanément
+        cursorDot.style.left = `${mouseX}px`;
+        cursorDot.style.top = `${mouseY}px`;
+        
+        // Lumière de fond globale
+        body.style.setProperty('--mouse-x', `${mouseX}px`);
+        body.style.setProperty('--mouse-y', `${mouseY}px`);
+      });
+
+      // Animation fluide (Lerp / Interpolation) pour l'anneau extérieur
+      function animateCursor() {
+        outlineX += (mouseX - outlineX) * lerpCoeff;
+        outlineY += (mouseY - outlineY) * lerpCoeff;
+        
+        cursorOutline.style.left = `${outlineX}px`;
+        cursorOutline.style.top = `${outlineY}px`;
+        
+        requestAnimationFrame(animateCursor);
+      }
+      animateCursor();
+
+      // Détection des survols sur les éléments interactifs
+      const interactables = document.querySelectorAll('a, button, .btn, .skill-card, .project-card, .edu-card, .nav-logo');
+      
+      interactables.forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          cursorOutline.classList.add('hover-active');
+        });
+        el.addEventListener('mouseleave', () => {
+          cursorOutline.classList.remove('hover-active');
+        });
+      });
+    }
+
+    // ── EFFET DE TILT 3D SUR LES CARTES (FLUIDE & BRILLANT) ──
+    const cards = document.querySelectorAll('.skill-card, .project-card, .edu-card');
+    
+    cards.forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const cardX = rect.left + rect.width / 2;
+        const cardY = rect.top + rect.height / 2;
+        
+        // Position du curseur relative au centre de la carte (-1 à 1)
+        const mouseXPercent = (e.clientX - cardX) / (rect.width / 2);
+        const mouseYPercent = (e.clientY - cardY) / (rect.height / 2);
+        
+        // Calcul des angles de rotation
+        const rotateX = (-mouseYPercent * maxTiltAngle).toFixed(2);
+        const rotateY = (mouseXPercent * maxTiltAngle).toFixed(2);
+        
+        // Application du tilt 3D
+        card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        
+        // Application de l'effet de spotlight local à la carte
+        const localX = e.clientX - rect.left;
+        const localY = e.clientY - rect.top;
+        card.style.setProperty('--card-mouse-x', `${localX}px`);
+        card.style.setProperty('--card-mouse-y', `${localY}px`);
+      });
+      
+      card.addEventListener('mouseleave', () => {
+        // Retour doux à la position initiale
+        card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      });
+    });
+
+    // ── ANIMATIONS DE RÉVÉLATION AU SCROLL (OBSERVER) ──
+    const reveals = document.querySelectorAll('.reveal, .grid-reveal');
+
+    const scrollObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          // On arrête d'observer une fois révélé pour économiser des ressources
+          observer.unobserve(entry.target); 
+        }
+      });
+    }, {
+      threshold: 0.15, // Seuil de 15% visible pour déclencher
+      rootMargin: "0px 0px -50px 0px" // Un peu avant qu'il n'entre pour la fluidité
+    });
+
+    reveals.forEach(reveal => {
+      scrollObserver.observe(reveal);
+    });
+
+    // ═══════════════════════ RÉSEAU DE PARTICULES (CANVAS) ═════════════════════════
+    const canvas = document.getElementById('cyber-network');
+    const ctx = canvas.getContext('2d');
+    let width, height;
+    let particles = [];
+    
+    // Position de la souris pour le canvas
+    let netMouseX = -1000;
+    let netMouseY = -1000;
+    
+    window.addEventListener('mousemove', (e) => {
+      netMouseX = e.clientX;
+      netMouseY = e.clientY;
+    });
+
+    // Configuration
+    const particleCount = 70; // Nombre de points à l'écran
+    const connectionDistance = 120; // Distance max pour relier 2 points
+    const mouseConnectionDistance = 180; // Distance max pour relier un point au curseur
+
+    function resizeCanvas() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width;
+      canvas.height = height;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    // Classe Particule
+    class Particle {
+      constructor() {
+        this.x = Math.random() * width;
+        this.y = Math.random() * height;
+        this.vx = (Math.random() - 0.5) * 0.6; // Vitesse X
+        this.vy = (Math.random() - 0.5) * 0.6; // Vitesse Y
+        this.radius = Math.random() * 1.5 + 0.5;
+        // Alterne entre Cyan et Violet pour les points
+        this.color = Math.random() > 0.5 ? 'rgba(0, 212, 255, ' : 'rgba(139, 92, 246, ';
+      }
+
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+
+        // Rebondir doucement sur les bords
+        if (this.x < 0 || this.x > width) this.vx *= -1;
+        if (this.y < 0 || this.y > height) this.vy *= -1;
+      }
+
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = this.color + '0.8)';
+        ctx.fill();
+      }
+    }
+
+    // Création des points
+    for (let i = 0; i < particleCount; i++) {
+      particles.push(new Particle());
+    }
+
+    // Boucle d'animation
+    function animateParticles() {
+      ctx.clearRect(0, 0, width, height);
+      
+      for (let i = 0; i < particles.length; i++) {
+        particles[i].update();
+        particles[i].draw();
+        
+        // 1. Relier les particules entre elles (Constellation faible)
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+          
+          if (distance < connectionDistance) {
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            const opacity = 1 - (distance / connectionDistance);
+            ctx.strokeStyle = `rgba(255, 255, 255, ${opacity * 0.05})`; // Lignes très subtiles
+            ctx.stroke();
+          }
+        }
+        
+        // 2. Relier les particules au curseur de la souris (Toile lumineuse)
+        const dxMouse = particles[i].x - netMouseX;
+        const dyMouse = particles[i].y - netMouseY;
+        const distanceMouse = Math.sqrt(dxMouse * dxMouse + dyMouse * dyMouse);
+        
+        if (distanceMouse < mouseConnectionDistance) {
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(netMouseX, netMouseY);
+          // La ligne devient de plus en plus opaque quand on s'approche
+          const opacity = 1 - (distanceMouse / mouseConnectionDistance);
+          ctx.strokeStyle = particles[i].color + `${opacity * 0.4})`; // Ligne colorée brillante
+          ctx.stroke();
+          
+          // Effet de physique : les points sont légèrement attirés par la souris
+          particles[i].x -= dxMouse * 0.015;
+          particles[i].y -= dyMouse * 0.015;
+        }
+      }
+      
+      requestAnimationFrame(animateParticles);
+    }
+    
+    // Lancer l'animation
+    animateParticles();
+
+    // ═══════════════════════ BULLE DE LUMIÈRE EN ARRIÈRE-PLAN ═════════════════════════
+    const lightBubble = document.createElement('div');
+    lightBubble.classList.add('light-bubble');
+    document.body.appendChild(lightBubble);
+
+    // Variables pour la position cible (la souris) et la position actuelle de la bulle
+    let targetX = window.innerWidth / 2;
+    let targetY = window.innerHeight / 2;
+    let bubbleX = targetX;
+    let bubbleY = targetY;
+
+    // Mise à jour de la cible lors du mouvement de la souris
+    window.addEventListener('mousemove', (e) => {
+      targetX = e.clientX;
+      targetY = e.clientY;
+    });
+
+    // Fonction d'animation fluide
+    function animateBubble() {
+      // Le chiffre 0.06 crée un effet d'élasticité (Lerp) très esthétique
+      // La bulle suit la souris avec un léger retard
+      bubbleX += (targetX - bubbleX) * 0.06;
+      bubbleY += (targetY - bubbleY) * 0.06;
+      
+      lightBubble.style.left = `${bubbleX}px`;
+      lightBubble.style.top = `${bubbleY}px`;
+      
+      requestAnimationFrame(animateBubble);
+    }
+    
+    // Lancer l'animation
+    animateBubble();
+  </script>
+</body>
+</html>
